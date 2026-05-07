@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taruc & Tiongson Project</title>
+     <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+
+        *{
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+          min-height: 100vh;
+          background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+          display: flex;
+          flex-direction: column;
+          margin: 0;
+          position: relative;
+          overflow-x: hidden;
+        }
+
+        body::before {
+          content: "";
+          position: absolute;
+          top: -50%;
+          left: -50%;
+          width: 200%;
+          height: 200%;
+          background: radial-gradient(circle at 25% 25%, #19A27255, transparent 30%),
+                      radial-gradient(circle at 75% 75%, #AD235855, transparent 30%);
+          z-index: 0;
+        }
+
+        nav {
+          width: 100%;
+          background: #0A4C86;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 15px 50px;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+          z-index: 10;
+        }
+
+        nav .logo {
+          color: #fff;
+          font-size: 24px;
+          font-weight: 700;
+        }
+
+        nav ul {
+          list-style: none;
+          display: flex;
+          gap: 20px;
+        }
+
+        nav ul li {
+          position: relative;
+        }
+
+        nav ul li a {
+          color: #fff;
+          text-decoration: none;
+          font-size: 16px;
+          font-weight: 500;
+          padding: 8px 15px;
+          border-radius: 5px;
+          transition: 0.3s;
+          display: inline-block;
+          position: relative;
+          z-index: 1;
+        }
+
+        nav ul li a::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          background: #FDDA5E;
+          border-radius: 5px;
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.3s ease;
+          z-index: -1;
+        }
+
+        nav ul li a:hover::before {
+          transform: scaleX(1);
+        }
+
+        nav ul li a:hover {
+          color: #0A4C86;
+        }
+
+        .main-content {
+            width: 100%;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            z-index: 5;
+            position: relative;
+        }
+
+        h2 {
+            font-size: 34px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 35px;
+            color: #0A4C86;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .photo-card {
+            background: #fff;
+            padding: 40px;            
+            border-radius: 15px;      
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border: 2px solid #0A4C86;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .photo-image {
+            width: 100%;
+            height: 220px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid silver;
+            margin-bottom: 25px;
+        }
+
+        .photo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-title {
+            font-size: 14px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .photo-caption {
+            font-size: 22px;
+            font-weight: 600;
+            color: #0A4C86;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 30px;
+            text-align: center;
+            z-index: 10;
+            font-size: 14px;
+            color: #0A4C86;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">10 Topaz | Photo Gallery</div>
+    <ul>
+      <li><a href="cmlist.html">Classmates</a></li>
+      <li><a href="pics.html">Photos</a></li>
+      <li><a href="graph.html">Attendance Tracker</a></li>
+    </ul>
+  </nav>
+
+  <div class="main-content">
+      <h2>Class Photo Gallery</h2>
+
+      <div class="gallery">
+          <!-- Photo 1 -->
+          <div class="photo-card">
+              <div class="photo-image">
+                  <img src="Nathan.png" alt="CAT Graduation">
+              </div>
+              <div class="photo-title">Nathan</div>
+              <div class="photo-caption">CAT Graduation</div>
+          </div>
+
+          <!-- Photo 2 -->
+          <div class="photo-card">
+              <div class="photo-image">
+                  <img src="Mrbaja.png" alt="10 Topaz Christmas Party">
+              </div>
+              <div class="photo-title">Mr. Baja</div>
+              <div class="photo-caption">10 Topaz Party</div>
+          </div>
+
+          <!-- Photo 3 -->
+          <div class="photo-card">
+              <div class="photo-image">
+                  <img src="gio.png" alt="Joint Camp-out">
+              </div>
+              <div class="photo-title">Giovanni</div>
+              <div class="photo-caption">Joint Camp-out</div>
+          </div>
+
+          <!-- Photo 4 -->
+          <div class="photo-card">
+              <div class="photo-image">
+                  <img src="Aud.png" alt="Ted Talk">
+              </div>
+              <div class="photo-title">Audrey</div>
+              <div class="photo-caption">Ted Talk</div>
+          </div>
+
+          <!-- Photo 5 -->
+          <div class="photo-card">
+              <div class="photo-image">
+                  <img src="alfie.png" alt="cat graduation">
+              </div>
+              <div class="photo-title">Alfred</div>
+              <div class="photo-caption">CAT Graduation</div>
+          </div>
+
+          <!-- Photo 6 -->
+          <div class="photo-card">
+              <div class="photo-image">
+                  <img src="alexi.png" alt="Class Picture">
+              </div>
+              <div class="photo-title">Alexi</div>
+              <div class="photo-caption">Class Picture</div>
+          </div>
+      </div>
+  </div>
+
+  <footer>
+      © 2025-2026 10-Topaz. All rights reserved.
+  </footer>
+<script type="py" src="pics.py"></script>
+</body>
+</html>
